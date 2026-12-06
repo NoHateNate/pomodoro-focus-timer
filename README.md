@@ -6,6 +6,8 @@ A small focus timer that runs entirely in your browser. No account, no tracking,
 
 https://nohatenate.github.io/pomodoro-focus-timer/
 
+To install it on a home screen, open that site and choose Add to Home Screen or Install app.
+
 ![Desktop view of the timer midway through a focus session, with two sessions counted today](docs/timer-desktop.png)
 
 ![Mobile view of the timer midway through a focus session, with two sessions counted today](docs/timer-mobile.png)
