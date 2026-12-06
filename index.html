@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="A simple Pomodoro focus timer that runs in the browser. No account and no tracking.">
+  <title>Pomodoro</title>
+  <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-phase="focus" data-running="false">
+  <main>
+    <header class="top">
+      <h1>Pomodoro</h1>
+      <p id="today">No focus sessions yet today</p>
+    </header>
+
+    <section class="timer" aria-labelledby="phase">
+      <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="ring-track" cx="50" cy="50" r="46"></circle>
+        <circle id="ring" class="ring-value" cx="50" cy="50" r="46"></circle>
+      </svg>
+      <div class="timer-copy">
+        <p id="time" role="timer" aria-live="off">25:00</p>
+        <p id="phase">Focus</p>
+      </div>
+    </section>
+
+    <p id="cycle" class="cycle">Session 1 of 4</p>
+    <div id="dots" class="dots" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="controls">
+      <button type="button" id="reset">Reset</button>
+      <button type="button" id="start" class="primary" aria-keyshortcuts="Space">Start</button>
+      <button type="button" id="skip">Skip</button>
+    </div>
+    <p class="kbd-hint">Press <kbd>Space</kbd> to start or pause.</p>
+
+    <details class="settings">
+      <summary>Durations</summary>
+      <div class="settings-grid">
+        <label>
+          <span>Focus</span>
+          <input id="focus-minutes" type="number" min="1" max="180" step="1" inputmode="numeric" value="25" autocomplete="off">
+          <span class="unit">min</span>
+        </label>
+        <label>
+          <span>Short break</span>
+          <input id="short-minutes" type="number" min="1" max="180" step="1" inputmode="numeric" value="5" autocomplete="off">
+          <span class="unit">min</span>
+        </label>
+        <label>
+          <span>Long break</span>
+          <input id="long-minutes" type="number" min="1" max="180" step="1" inputmode="numeric" value="15" autocomplete="off">
+          <span class="unit">min</span>
+        </label>
+      </div>
+      <p class="hint">1–180 minutes. Saved on this device. A running phase keeps its current length.</p>
+    </details>
+
+    <p id="live" class="sr-only" aria-live="polite"></p>
+  </main>
+  <noscript>
+    <p class="noscript">This timer needs JavaScript. Nothing is sent to a server.</p>
+  </noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
