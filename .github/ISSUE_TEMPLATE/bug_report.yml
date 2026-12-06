@@ -1,0 +1,37 @@
+name: Bug report
+description: Report something that does not work as expected.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the timer
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      description: Name the browser and the kind of device. No need to include an account or email.
+      placeholder: Firefox 133 on Android
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Console messages, whether it happens offline, or anything else that would help.
+    validations:
+      required: false

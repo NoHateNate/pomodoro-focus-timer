@@ -257,3 +257,11 @@ document.addEventListener("visibilitychange", () => {
 fillInputs(settings);
 pump();
 setInterval(() => pump(), 250);
+
+if ("serviceWorker" in navigator) {
+  try {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+  } catch {
+    // Registration is optional. The timer still runs when the page is online.
+  }
+}
