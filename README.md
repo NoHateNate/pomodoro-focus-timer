@@ -2,6 +2,14 @@
 
 A small focus timer that runs entirely in your browser. No account, no tracking, and no build step.
 
+## Live demo
+
+https://nohatenate.github.io/pomodoro-focus-timer/
+
+![Desktop view of the timer midway through a focus session, with two sessions counted today](docs/timer-desktop.png)
+
+![Mobile view of the timer midway through a focus session, with two sessions counted today](docs/timer-mobile.png)
+
 ## What it does
 
 - Runs 25-minute focus sessions, 5-minute short breaks, and a 15-minute long break after every 4 completed focus sessions.
@@ -14,10 +22,6 @@ A small focus timer that runs entirely in your browser. No account, no tracking,
 - Lets you change the three durations (1–180 minutes). Settings are saved on this device.
 - Counts focus sessions completed today, saves that count on this device, and starts over each local day.
 - Follows your light or dark color scheme and works on phones and desktops.
-
-## Live demo
-
-https://nohatenate.github.io/pomodoro-focus-timer/
 
 ## Run locally
 
