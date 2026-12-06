@@ -138,6 +138,26 @@ test("the fourth completed focus session starts a long break", () => {
   assert.equal(after.state.completedToday, 4);
 });
 
+test("four completed focus sessions in a row end in a 15-minute long break", () => {
+  const timer = createTimer({ todayKey: localDateKey(new Date(T0)) });
+  let t = T0;
+  let done;
+  for (let i = 0; i < LONG_BREAK_EVERY; i++) {
+    timer.start(t);
+    done = timer.sync(t + 25 * MIN); // finish this focus session
+    assert.equal(done.completed.at(-1), "focus");
+    t += 25 * MIN;
+    if (i < LONG_BREAK_EVERY - 1) {
+      assert.equal(done.state.phase, "shortBreak");
+      done = timer.sync(t + 5 * MIN); // finish the short break
+      t += 5 * MIN;
+    }
+  }
+  assert.equal(done.state.phase, "longBreak");
+  assert.equal(done.state.remainingMs, 15 * MIN);
+  assert.equal(done.state.focusInCycle, LONG_BREAK_EVERY);
+});
+
 test("a long gap in the background completes every phase that elapsed", () => {
   const timer = createTimer({ todayKey: localDateKey(new Date(T0)) });
   timer.start(T0);
