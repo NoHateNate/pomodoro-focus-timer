@@ -238,7 +238,6 @@ for (const input of inputs) {
 
 document.addEventListener("keydown", (event) => {
   if (event.repeat) return;
-  if (event.code !== "Space" && event.key !== " ") return;
   const target = event.target;
   if (target instanceof HTMLElement) {
     const tag = target.tagName;
@@ -246,8 +245,19 @@ document.addEventListener("keydown", (event) => {
       return;
     }
   }
-  event.preventDefault();
-  toggle();
+  if (event.code === "Space" || event.key === " ") {
+    event.preventDefault();
+    toggle();
+    return;
+  }
+  const key = event.key.toLowerCase();
+  if (key === "r") {
+    event.preventDefault();
+    resetButton.click();
+  } else if (key === "s") {
+    event.preventDefault();
+    skipButton.click();
+  }
 });
 
 document.addEventListener("visibilitychange", () => {

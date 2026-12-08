@@ -15,7 +15,7 @@ To install it on a home screen, open that site and choose Add to Home Screen or 
 ## What it does
 
 - Runs 25-minute focus sessions, 5-minute short breaks, and a 15-minute long break after every 4 completed focus sessions.
-- Start, pause, reset, and skip. Press Space to start or pause.
+- Start, pause, reset, and skip. Press Space to start or pause, `R` to reset, and `S` to skip.
 - Shows a large countdown, including in the browser tab title.
 - Stays accurate when the tab is in the background. Remaining time is computed from timestamps, not from ticks.
 - Starts the next phase on its own when one ends, so a break still finishes on time if you switch away.
