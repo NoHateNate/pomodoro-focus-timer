@@ -2,6 +2,8 @@
 
 A small focus timer that runs entirely in your browser. No account, no tracking, and no build step.
 
+Privacy: runs 100% in your browser. No account, no tracking, and your data never leaves your device. Anything saved is stored only in this browser.
+
 ## Live demo
 
 https://nohatenate.github.io/pomodoro-focus-timer/
