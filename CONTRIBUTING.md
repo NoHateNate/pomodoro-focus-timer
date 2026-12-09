@@ -25,4 +25,5 @@ node --test
 - Say what changed and how you tested it.
 - Leave unrelated code alone, and do not add frameworks, build tools, or other dependencies.
 - If you change the list of files in `sw.js`, bump the cache name so the next visit replaces the old cache.
+- `theme.css`, `theme.js`, and `fonts/` are shared. Leave those files unchanged.
 - Do not add personal names, email addresses, or usernames.
