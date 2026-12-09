@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The page uses the shared theme: Inter, an indigo accent, cards, and a light/dark switch remembered on this device.
+
 ## v1.0.0
 
 A browser focus timer with no account and no build step.

@@ -4,72 +4,117 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="A simple Pomodoro focus timer that runs in the browser. No account and no tracking.">
+  <meta name="description" content="A focus timer that runs in your browser. No sign-up and no tracking.">
   <title>Pomodoro</title>
-  <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101218" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Pomodoro">
+  <meta property="og:description" content="Focus in timed stretches, then take a break. Runs in your browser, no sign-up, no tracking.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nohatenate.github.io/pomodoro-focus-timer/">
+  <meta property="og:image" content="https://nohatenate.github.io/pomodoro-focus-timer/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pomodoro focus timer. Focus in timed stretches, then take a break. Runs in your browser.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pomodoro">
+  <meta name="twitter:description" content="Focus in timed stretches, then take a break. Runs in your browser, no sign-up, no tracking.">
+  <meta name="twitter:image" content="https://nohatenate.github.io/pomodoro-focus-timer/og.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-phase="focus" data-running="false">
-  <main>
-    <header class="top">
-      <h1>Pomodoro</h1>
-      <p id="today">No focus sessions yet today</p>
-    </header>
+  <a class="skip-link" href="#app">Skip to timer</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="#top">
+        <img src="logo.svg" width="32" height="32" alt="">
+        <span>Pomodoro</span>
+      </a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch color theme"></button>
+    </div>
+  </header>
 
-    <section class="timer" aria-labelledby="phase">
-      <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
-        <circle class="ring-track" cx="50" cy="50" r="46"></circle>
-        <circle id="ring" class="ring-value" cx="50" cy="50" r="46"></circle>
-      </svg>
-      <div class="timer-copy">
-        <p id="time" role="timer" aria-live="off">25:00</p>
-        <p id="phase">Focus</p>
-      </div>
+  <main class="page" id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Focus in timed stretches, then take a break.</h1>
+      <p class="privacy-note">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3.2 5 6v5.2c0 4.3 2.8 7.4 7 8.6 4.2-1.2 7-4.3 7-8.6V6l-7-2.8z"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 12.1l2 2 4-4.2"/>
+        </svg>
+        <span>Runs in your browser, no sign-up, no tracking.</span>
+      </p>
     </section>
 
-    <p id="cycle" class="cycle">Session 1 of 4</p>
-    <div id="dots" class="dots" aria-hidden="true">
-      <span></span><span></span><span></span><span></span>
-    </div>
+    <section id="app" class="app-panel" aria-labelledby="app-title">
+      <h2 id="app-title" class="sr-only">Timer</h2>
+      <p id="today" class="count-pill">No focus sessions yet today</p>
 
-    <div class="controls">
-      <button type="button" id="reset">Reset</button>
-      <button type="button" id="start" class="primary" aria-keyshortcuts="Space">Start</button>
-      <button type="button" id="skip">Skip</button>
-    </div>
-    <p class="kbd-hint">Press <kbd>Space</kbd> to start or pause.</p>
-
-    <details class="settings">
-      <summary>Durations</summary>
-      <div class="settings-grid">
-        <label>
-          <span>Focus</span>
-          <input id="focus-minutes" type="number" min="1" max="180" step="1" inputmode="numeric" value="25" autocomplete="off">
-          <span class="unit">min</span>
-        </label>
-        <label>
-          <span>Short break</span>
-          <input id="short-minutes" type="number" min="1" max="180" step="1" inputmode="numeric" value="5" autocomplete="off">
-          <span class="unit">min</span>
-        </label>
-        <label>
-          <span>Long break</span>
-          <input id="long-minutes" type="number" min="1" max="180" step="1" inputmode="numeric" value="15" autocomplete="off">
-          <span class="unit">min</span>
-        </label>
+      <div class="timer">
+        <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="ring-track" cx="50" cy="50" r="46"></circle>
+          <circle id="ring" class="ring-value" cx="50" cy="50" r="46"></circle>
+        </svg>
+        <div class="timer-copy">
+          <p id="time" role="timer" aria-live="off">25:00</p>
+          <p id="phase">Focus</p>
+        </div>
       </div>
-      <p class="hint">1–180 minutes. Saved on this device. A running phase keeps its current length.</p>
-    </details>
 
-    <p id="live" class="sr-only" aria-live="polite"></p>
-    <footer class="privacy">
-      <p>Privacy: runs 100% in your browser. No account, no tracking, and your data never leaves your device. Anything saved is stored only in this browser.</p>
-    </footer>
+      <p id="cycle" class="cycle">Session 1 of 4</p>
+      <div id="dots" class="dots" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="controls">
+        <button type="button" id="reset">Reset</button>
+        <button type="button" id="start" class="primary" aria-keyshortcuts="Space">Start</button>
+        <button type="button" id="skip">Skip</button>
+      </div>
+      <p class="kbd-hint hint">Press <kbd>Space</kbd> to start or pause.</p>
+
+      <details class="settings">
+        <summary>Durations</summary>
+        <div class="settings-grid">
+          <label>
+            <span>Focus</span>
+            <input id="focus-minutes" type="number" min="1" max="180" step="1" inputmode="numeric" value="25" autocomplete="off">
+            <span class="unit">min</span>
+          </label>
+          <label>
+            <span>Short break</span>
+            <input id="short-minutes" type="number" min="1" max="180" step="1" inputmode="numeric" value="5" autocomplete="off">
+            <span class="unit">min</span>
+          </label>
+          <label>
+            <span>Long break</span>
+            <input id="long-minutes" type="number" min="1" max="180" step="1" inputmode="numeric" value="15" autocomplete="off">
+            <span class="unit">min</span>
+          </label>
+        </div>
+        <p class="hint">1–180 minutes. Saved on this device. A running phase keeps its current length.</p>
+      </details>
+
+      <p id="live" class="sr-only" aria-live="polite"></p>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>Saved durations and today's count stay in this browser.</p>
+      <nav aria-label="Project">
+        <a href="https://github.com/NoHateNate/pomodoro-focus-timer">Source code</a>
+        <a href="https://github.com/sponsors/NoHateNate">GitHub Sponsors</a>
+      </nav>
+    </div>
+  </footer>
+
   <noscript>
     <p class="noscript">This timer needs JavaScript. Nothing is sent to a server.</p>
   </noscript>

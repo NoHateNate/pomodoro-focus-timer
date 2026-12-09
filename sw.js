@@ -1,14 +1,20 @@
 // Precaches the app shell so the timer opens offline after the first visit.
 // Bump CACHE when the precache list or a cached shell file changes so activate drops the previous cache.
-const CACHE = "pomodoro-v2";
+const CACHE = "pomodoro-v3";
 
 const SHELL = [
   "./",
   "./index.html",
+  "./theme.css",
+  "./theme.js",
   "./styles.css",
   "./app.js",
   "./timer.js",
   "./favicon.svg",
+  "./logo.svg",
+  "./og.png",
+  "./fonts/inter-latin.woff2",
+  "./fonts/OFL.txt",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

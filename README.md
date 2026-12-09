@@ -10,9 +10,9 @@ https://nohatenate.github.io/pomodoro-focus-timer/
 
 To install it on a home screen, open that site and choose Add to Home Screen or Install app.
 
-![Desktop view of the timer midway through a focus session, with two sessions counted today](docs/timer-desktop.png)
+![Desktop view of the timer ready for a focus session, with two sessions counted today](docs/timer-desktop.png)
 
-![Mobile view of the timer midway through a focus session, with two sessions counted today](docs/timer-mobile.png)
+![Mobile view of the timer ready for a focus session, with two sessions counted today](docs/timer-mobile.png)
 
 ## What it does
 
@@ -25,7 +25,7 @@ To install it on a home screen, open that site and choose Add to Home Screen or 
 - Skip moves to the next phase without counting an unfinished focus session.
 - Lets you change the three durations (1–180 minutes). Settings are saved on this device.
 - Counts focus sessions completed today, saves that count on this device, and starts over each local day.
-- Follows your light or dark color scheme and works on phones and desktops.
+- Follows your light or dark color scheme. A header switch remembers the choice on this device, separate from the timer settings. The layout works on phones and desktops.
 
 ## Run locally
 
@@ -45,6 +45,12 @@ The page loads its script as a module, which browsers block on `file://` URLs, s
 node --test
 ```
 
+## Theme
+
+`theme.css`, `theme.js`, and `fonts/` are the shared look, copied in unchanged. The timer's own layout is in `styles.css`. The theme follows `prefers-color-scheme`. A button with `data-theme-toggle` stores light or dark in `localStorage` under the key `theme`. Timer durations use `pomodoro.settings`, and today's count uses `pomodoro.today`.
+
+Inter is a Latin subset, self-hosted as `fonts/inter-latin.woff2`. The SIL Open Font License is in [fonts/OFL.txt](fonts/OFL.txt).
+
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). The font is SIL Open Font License 1.1, not MIT.
