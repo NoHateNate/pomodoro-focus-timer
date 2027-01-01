@@ -1,5 +1,7 @@
 # Pomodoro focus timer
 
+![Pomodoro banner with a grainy thermal glow](docs/banner.png)
+
 A small focus timer that runs entirely in your browser. No account, no tracking, and no build step.
 
 Privacy: runs 100% in your browser. No account, no tracking, and your data never leaves your device. Anything saved is stored only in this browser.
@@ -25,7 +27,7 @@ To install it on a home screen, open that site and choose Add to Home Screen or 
 - Skip moves to the next phase without counting an unfinished focus session.
 - Lets you change the three durations (1–180 minutes). Settings are saved on this device.
 - Counts focus sessions completed today, saves that count on this device, and starts over each local day.
-- Follows your light or dark color scheme. A header switch remembers the choice on this device, separate from the timer settings. The layout works on phones and desktops.
+- Follows your light or dark color scheme. Dark mode uses a near-black field with a grainy thermal glow. Light mode is a warm cream variant of the same palette. A header switch remembers the choice on this device, separate from the timer settings. The layout works on phones and desktops.
 
 ## Run locally
 
@@ -47,7 +49,7 @@ node --test
 
 ## Theme
 
-`theme.css`, `theme.js`, and `fonts/` are the shared look, copied in unchanged. The timer's own layout is in `styles.css`. The theme follows `prefers-color-scheme`. A button with `data-theme-toggle` stores light or dark in `localStorage` under the key `theme`. Timer durations use `pomodoro.settings`, and today's count uses `pomodoro.today`.
+`theme.css`, `theme.js`, and `fonts/` are the shared look, copied in unchanged. The timer's own layout and Freefall glow colors are in `styles.css`. The glow band is cropped, rotated, and scaled from `assets/style-ref.png`. The theme follows `prefers-color-scheme`. A button with `data-theme-toggle` stores light or dark in `localStorage` under the key `theme`. Timer durations use `pomodoro.settings`, and today's count uses `pomodoro.today`.
 
 Inter is a Latin subset, self-hosted as `fonts/inter-latin.woff2`. The SIL Open Font License is in [fonts/OFL.txt](fonts/OFL.txt).
 

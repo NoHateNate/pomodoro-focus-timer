@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The page uses the Freefall glow look: a grainy thermal band over a near-black field, warm cream light mode, and matching icons and share images.
 - The page uses the shared theme: Inter, an indigo accent, cards, and a light/dark switch remembered on this device.
 
 ## v1.0.0
